@@ -1,6 +1,8 @@
 # GATE Scientific Calculator
 
 A scientific calculator Chrome extension built for GATE exam preparation. Unlike a typical extension popup that closes the moment you click somewhere else, this calculator opens in its own **standalone, movable, resizable window** — so you can keep it open alongside your notes, a PDF, or a practice test while you work.
+
+
 <img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/ef61679a-70ce-4eca-a3fe-f8cb68cbf628" />
 
 
