@@ -177,24 +177,3 @@ html, body {
 .btn.equals:hover {
   background: linear-gradient(180deg, #74e08a 0%, #34b653 100%);
 }
-
-/* ---------- Footer ---------- */
-.calc-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 12px 2px;
-  font-size: 11px;
-}
-.calc-footer a {
-  color: #1565c0;
-  text-decoration: none;
-}
-.calc-footer a:hover {
-  text-decoration: underline;
-}
-.calc-footer .star {
-  color: #e0a900;
-  font-size: 15px;
-  text-decoration: none;
-}
