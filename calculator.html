@@ -22,89 +22,98 @@
       </div>
     </div>
 
-    <!-- Button grid -->
-    <div class="calc-grid">
+    <!-- Button rows: each row is its own flex line, so rows with a
+         different number of keys (e.g. the mod/memory row has 7,
+         the number rows have 10-11) all still stretch to fill the
+         same total width without throwing off the rows below them. -->
+    <div class="calc-rows">
 
       <!-- Row 1: mod, deg/rad, memory -->
-      <button class="btn op" data-type="op" data-value="mod">mod</button>
-      <label class="mode-radio">
-        <input type="radio" name="angleMode" value="deg" checked /> Deg
-      </label>
-      <label class="mode-radio">
-        <input type="radio" name="angleMode" value="rad" /> Rad
-      </label>
-      <button class="btn mem" data-type="mem" data-value="MC">MC</button>
-      <button class="btn mem" data-type="mem" data-value="MR">MR</button>
-      <button class="btn mem" data-type="mem" data-value="MS">MS</button>
-      <button class="btn mem" data-type="mem" data-value="M+">M+</button>
-      <button class="btn mem" data-type="mem" data-value="M-">M-</button>
+      <div class="calc-row">
+        <button class="btn op" data-type="op" data-value="mod">mod</button>
+        <div class="mode-radio">
+          <label><input type="radio" name="angleMode" value="deg" checked /> Deg</label>
+          <label><input type="radio" name="angleMode" value="rad" /> Rad</label>
+        </div>
+        <button class="btn mem" data-type="mem" data-value="MC">MC</button>
+        <button class="btn mem" data-type="mem" data-value="MR">MR</button>
+        <button class="btn mem" data-type="mem" data-value="MS">MS</button>
+        <button class="btn mem" data-type="mem" data-value="M+">M+</button>
+        <button class="btn mem" data-type="mem" data-value="M-">M-</button>
+      </div>
 
       <!-- Row 2 -->
-      <button class="btn fn small" data-type="func" data-value="sinh">sinh</button>
-      <button class="btn fn small" data-type="func" data-value="cosh">cosh</button>
-      <button class="btn fn small" data-type="func" data-value="tanh">tanh</button>
-      <button class="btn op" data-type="op" data-value="exp10ins">Exp</button>
-      <button class="btn op" data-type="paren" data-value="open">(</button>
-      <button class="btn op" data-type="paren" data-value="close">)</button>
-      <button class="btn danger" data-type="command" data-value="back">&#8592;</button>
-      <button class="btn danger" data-type="command" data-value="clear">C</button>
-      <button class="btn danger" data-type="func" data-value="neg">+/-</button>
-      <button class="btn fn" data-type="func" data-value="sqrt">&#8730;</button>
+      <div class="calc-row">
+        <button class="btn fn small" data-type="func" data-value="sinh">sinh</button>
+        <button class="btn fn small" data-type="func" data-value="cosh">cosh</button>
+        <button class="btn fn small" data-type="func" data-value="tanh">tanh</button>
+        <button class="btn op" data-type="op" data-value="exp10ins">Exp</button>
+        <button class="btn op" data-type="paren" data-value="open">(</button>
+        <button class="btn op" data-type="paren" data-value="close">)</button>
+        <button class="btn danger" data-type="command" data-value="back">&#8592;</button>
+        <button class="btn danger" data-type="command" data-value="clear">C</button>
+        <button class="btn danger" data-type="func" data-value="neg">+/-</button>
+        <button class="btn fn" data-type="func" data-value="sqrt">&#8730;</button>
+      </div>
 
       <!-- Row 3 -->
-      <button class="btn fn small" data-type="func" data-value="asinh">sinh<sup>-1</sup></button>
-      <button class="btn fn small" data-type="func" data-value="acosh">cosh<sup>-1</sup></button>
-      <button class="btn fn small" data-type="func" data-value="atanh">tanh<sup>-1</sup></button>
-      <button class="btn fn" data-type="func" data-value="log2">log<sub>2</sub>x</button>
-      <button class="btn fn" data-type="func" data-value="ln">ln</button>
-      <button class="btn fn" data-type="func" data-value="log">log</button>
-      <button class="btn num" data-type="digit" data-value="7">7</button>
-      <button class="btn num" data-type="digit" data-value="8">8</button>
-      <button class="btn num" data-type="digit" data-value="9">9</button>
-      <button class="btn op" data-type="op" data-value="/">/</button>
+      <div class="calc-row">
+        <button class="btn fn small" data-type="func" data-value="asinh">sinh<sup>-1</sup></button>
+        <button class="btn fn small" data-type="func" data-value="acosh">cosh<sup>-1</sup></button>
+        <button class="btn fn small" data-type="func" data-value="atanh">tanh<sup>-1</sup></button>
+        <button class="btn fn" data-type="func" data-value="log2">log<sub>2</sub>x</button>
+        <button class="btn fn" data-type="func" data-value="ln">ln</button>
+        <button class="btn fn" data-type="func" data-value="log">log</button>
+        <button class="btn num" data-type="digit" data-value="7">7</button>
+        <button class="btn num" data-type="digit" data-value="8">8</button>
+        <button class="btn num" data-type="digit" data-value="9">9</button>
+        <button class="btn op" data-type="op" data-value="/">/</button>
+        <button class="btn op" data-type="op" data-value="%">%</button>
+      </div>
 
       <!-- Row 4 -->
-      <button class="btn constbtn" data-type="const" data-value="pi">&#960;</button>
-      <button class="btn constbtn" data-type="const" data-value="e">e</button>
-      <button class="btn fn" data-type="func" data-value="fact">n!</button>
-      <button class="btn op" data-type="op" data-value="logyx">log<sub>y</sub>x</button>
-      <button class="btn fn" data-type="func" data-value="exp">e<sup>x</sup></button>
-      <button class="btn fn" data-type="func" data-value="pow10">10<sup>x</sup></button>
-      <button class="btn num" data-type="digit" data-value="4">4</button>
-      <button class="btn num" data-type="digit" data-value="5">5</button>
-      <button class="btn num" data-type="digit" data-value="6">6</button>
-      <button class="btn op" data-type="op" data-value="*">&#215;</button>
+      <div class="calc-row">
+        <button class="btn constbtn" data-type="const" data-value="pi">&#960;</button>
+        <button class="btn constbtn" data-type="const" data-value="e">e</button>
+        <button class="btn fn" data-type="func" data-value="fact">n!</button>
+        <button class="btn op" data-type="op" data-value="logyx">log<sub>y</sub>x</button>
+        <button class="btn fn" data-type="func" data-value="exp">e<sup>x</sup></button>
+        <button class="btn fn" data-type="func" data-value="pow10">10<sup>x</sup></button>
+        <button class="btn num" data-type="digit" data-value="4">4</button>
+        <button class="btn num" data-type="digit" data-value="5">5</button>
+        <button class="btn num" data-type="digit" data-value="6">6</button>
+        <button class="btn op" data-type="op" data-value="*">&#215;</button>
+        <button class="btn fn" data-type="func" data-value="recip">1/x</button>
+      </div>
 
       <!-- Row 5 -->
-      <button class="btn fn small" data-type="func" data-value="sin">sin</button>
-      <button class="btn fn small" data-type="func" data-value="cos">cos</button>
-      <button class="btn fn small" data-type="func" data-value="tan">tan</button>
-      <button class="btn op" data-type="op" data-value="^">x<sup>y</sup></button>
-      <button class="btn fn" data-type="func" data-value="cube">x<sup>3</sup></button>
-      <button class="btn fn" data-type="func" data-value="sq">x<sup>2</sup></button>
-      <button class="btn num" data-type="digit" data-value="1">1</button>
-      <button class="btn num" data-type="digit" data-value="2">2</button>
-      <button class="btn num" data-type="digit" data-value="3">3</button>
-      <button class="btn op" data-type="op" data-value="-">-</button>
+      <div class="calc-row">
+        <button class="btn fn small" data-type="func" data-value="sin">sin</button>
+        <button class="btn fn small" data-type="func" data-value="cos">cos</button>
+        <button class="btn fn small" data-type="func" data-value="tan">tan</button>
+        <button class="btn op" data-type="op" data-value="^">x<sup>y</sup></button>
+        <button class="btn fn" data-type="func" data-value="cube">x<sup>3</sup></button>
+        <button class="btn fn" data-type="func" data-value="sq">x<sup>2</sup></button>
+        <button class="btn num" data-type="digit" data-value="1">1</button>
+        <button class="btn num" data-type="digit" data-value="2">2</button>
+        <button class="btn num" data-type="digit" data-value="3">3</button>
+        <button class="btn op" data-type="op" data-value="-">-</button>
+      </div>
 
       <!-- Row 6 -->
-      <button class="btn fn small" data-type="func" data-value="asin">sin<sup>-1</sup></button>
-      <button class="btn fn small" data-type="func" data-value="acos">cos<sup>-1</sup></button>
-      <button class="btn fn small" data-type="func" data-value="atan">tan<sup>-1</sup></button>
-      <button class="btn op" data-type="op" data-value="yroot">y&#8730;x</button>
-      <button class="btn fn" data-type="func" data-value="cbrt">&#8731;</button>
-      <button class="btn fn" data-type="func" data-value="abs">|x|</button>
-      <button class="btn num" data-type="digit" data-value="0">0</button>
-      <button class="btn num" data-type="digit" data-value=".">.</button>
-      <button class="btn op" data-type="op" data-value="+">+</button>
-      <button class="btn equals" data-type="command" data-value="equals">=</button>
+      <div class="calc-row">
+        <button class="btn fn small" data-type="func" data-value="asin">sin<sup>-1</sup></button>
+        <button class="btn fn small" data-type="func" data-value="acos">cos<sup>-1</sup></button>
+        <button class="btn fn small" data-type="func" data-value="atan">tan<sup>-1</sup></button>
+        <button class="btn op" data-type="op" data-value="yroot">y&#8730;x</button>
+        <button class="btn fn" data-type="func" data-value="cbrt">&#8731;</button>
+        <button class="btn fn" data-type="func" data-value="abs">|x|</button>
+        <button class="btn num" data-type="digit" data-value="0">0</button>
+        <button class="btn num" data-type="digit" data-value=".">.</button>
+        <button class="btn op" data-type="op" data-value="+">+</button>
+        <button class="btn equals" data-type="command" data-value="equals">=</button>
+      </div>
 
-    </div>
-
-    <!-- Footer -->
-    <div class="calc-footer">
-      <a href="https://amzn.to/2RwItEn" target="_blank" rel="noopener">Best Books for GATE!</a>
-      <a href="#" id="rateLink" class="star" title="Rate this extension">&#9733;</a>
     </div>
 
   </div>

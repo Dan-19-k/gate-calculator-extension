@@ -79,25 +79,45 @@ html, body {
   visibility: visible;
 }
 
-/* ---------- Button grid ---------- */
-.calc-grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
+/* ---------- Button rows ---------- */
+/* Each row is its own flex line. Rows can have a different number
+   of keys (7, 10, 11...) and every row still stretches evenly to
+   fill the full width, so nothing shifts or overlaps between rows. */
+.calc-rows {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
   padding: 8px;
 }
 
-.mode-radio {
-  grid-column: span 1;
+.calc-row {
   display: flex;
-  align-items: center;
+  gap: 4px;
+}
+
+.calc-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mode-radio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   font-size: 10px;
   background: #e4e7ea;
   border: 1px solid #b7bdc4;
   border-radius: 4px;
+  padding: 2px 4px;
   color: #2b333a;
+}
+.mode-radio label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
 }
 .mode-radio input {
   margin: 0;
@@ -108,14 +128,17 @@ html, body {
   border-radius: 5px;
   background: linear-gradient(180deg, #fbfcfd 0%, #dfe3e7 100%);
   color: #1c232b;
-  font-size: 13px;
-  padding: 8px 2px;
+  font-size: 12px;
+  padding: 7px 1px;
   cursor: pointer;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
   transition: transform 0.03s ease-in;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .btn sup, .btn sub {
-  font-size: 9px;
+  font-size: 8px;
 }
 .btn:hover {
   background: linear-gradient(180deg, #ffffff 0%, #e9ecef 100%);
@@ -126,7 +149,7 @@ html, body {
 }
 
 .btn.small {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .btn.num {
@@ -176,25 +199,4 @@ html, body {
 }
 .btn.equals:hover {
   background: linear-gradient(180deg, #74e08a 0%, #34b653 100%);
-}
-
-/* ---------- Footer ---------- */
-.calc-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 12px 2px;
-  font-size: 11px;
-}
-.calc-footer a {
-  color: #1565c0;
-  text-decoration: none;
-}
-.calc-footer a:hover {
-  text-decoration: underline;
-}
-.calc-footer .star {
-  color: #e0a900;
-  font-size: 15px;
-  text-decoration: none;
 }

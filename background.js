@@ -6,8 +6,8 @@
 // user-movable OS window (type: "popup") instead of the docked
 // extension popup that closes on outside click.
 
-const WINDOW_WIDTH = 460;
-const WINDOW_HEIGHT = 700;
+const WINDOW_WIDTH = 520;
+const WINDOW_HEIGHT = 660;
 
 chrome.action.onClicked.addListener(async () => {
   // Prevent duplicate windows piling up: if one is already open, focus it.
