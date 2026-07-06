@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "GATE Scientific Calculator",
+  "version": "1.0.0",
+  "description": "A GATE-exam style scientific calculator that opens in its own movable pop-out window instead of a docked popup.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open GATE Calculator"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
